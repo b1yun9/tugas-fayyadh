@@ -1,0 +1,122 @@
+[
+  {
+    "id": "INV-001",
+    "nama": "Catalyst 2960-X 24 Port Switch",
+    "kategori": "Switch",
+    "merk": "Cisco",
+    "rak": "Rak A-01",
+    "kondisi": "Baik"
+  },
+  {
+    "id": "INV-002",
+    "nama": "RB4011iGS+RM Gigabit Router",
+    "kategori": "Router",
+    "merk": "MikroTik",
+    "rak": "Rak A-02",
+    "kondisi": "Baik"
+  },
+  {
+    "id": "INV-003",
+    "nama": "ISR 4321 Integrated Services Router",
+    "kategori": "Router",
+    "merk": "Cisco",
+    "rak": "Rak B-01",
+    "kondisi": "Baik"
+  },
+  {
+    "id": "INV-004",
+    "nama": "UniFi AP AC Pro Dual-Band",
+    "kategori": "Access Point",
+    "merk": "Ubiquiti",
+    "rak": "Meja 02",
+    "kondisi": "Baik"
+  },
+  {
+    "id": "INV-005",
+    "nama": "hAP ac2 Wireless Router",
+    "kategori": "Router",
+    "merk": "MikroTik",
+    "rak": "Meja 04",
+    "kondisi": "Maintenance"
+  },
+  {
+    "id": "INV-006",
+    "nama": "PowerEdge R240 Rack Server",
+    "kategori": "Server",
+    "merk": "Dell",
+    "rak": "Rak Server-01",
+    "kondisi": "Baik"
+  },
+  {
+    "id": "INV-007",
+    "nama": "Tang Crimping RJ45 / RJ11",
+    "kategori": "Perkakas TKJ",
+    "merk": "Krisbow",
+    "rak": "Lemari Alat-01",
+    "kondisi": "Baik"
+  },
+  {
+    "id": "INV-008",
+    "nama": "LAN Cable Tester Digital",
+    "kategori": "Perkakas TKJ",
+    "merk": "Fluke Networks",
+    "rak": "Lemari Alat-02",
+    "kondisi": "Rusak"
+  },
+  {
+    "id": "INV-009",
+    "nama": "TL-SG1024D 24-Port Gigabit Switch",
+    "kategori": "Switch",
+    "merk": "TP-Link",
+    "rak": "Meja 06",
+    "kondisi": "Maintenance"
+  },
+  {
+    "id": "INV-010",
+    "nama": "CCR1009-7G-1C-1S+ Cloud Core Router",
+    "kategori": "Router",
+    "merk": "MikroTik",
+    "rak": "Rak A-03",
+    "kondisi": "Baik"
+  },
+  {
+    "id": "INV-011",
+    "nama": "Catalyst 9200L 48-Port PoE+ Switch",
+    "kategori": "Switch",
+    "merk": "Cisco",
+    "rak": "Rak B-02",
+    "kondisi": "Baik"
+  },
+  {
+    "id": "INV-012",
+    "nama": "ProLiant DL360 Gen10 Rack Server",
+    "kategori": "Server",
+    "merk": "HPE",
+    "rak": "Rak Server-02",
+    "kondisi": "Baik"
+  },
+  {
+    "id": "INV-013",
+    "nama": "EAP245 Wireless Gigabit Ceiling AP",
+    "kategori": "Access Point",
+    "merk": "TP-Link Omada",
+    "rak": "Meja 05",
+    "kondisi": "Baik"
+  },
+  {
+    "id": "INV-014",
+    "nama": "OptiPlex 7090 Tower Workstation",
+    "kategori": "Komputer / PC",
+    "merk": "Dell",
+    "rak": "Meja 01",
+    "kondisi": "Baik"
+  },
+  {
+    "id": "INV-015",
+    "nama": "Optical Power Meter & Visual Fault Locator",
+    "kategori": "Perkakas TKJ",
+    "merk": "Joinwit",
+    "rak": "Lemari Alat-03",
+    "kondisi": "Rusak"
+  }
+]

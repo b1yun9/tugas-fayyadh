@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventaris Lab TKJ — Fayyadh</title>
+  <link id="siteFavicon" rel="icon" type="image/png" href="images/logo-fayadh.png" />
+  <link rel="apple-touch-icon" href="images/logo-fayadh.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="inventaris.css?v=11" />
+</head>
+
+<body>
+  <!-- Splash Screen / Reload Animation -->
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="loader-emblem">
+      <div class="loader-ring"></div>
+      <div class="loader-ring-inner"></div>
+      <div class="loader-logo-wrap">
+        <img src="images/logo-fayadh.png" alt="Logo Fayyadh Lab TKJ" class="loader-logo" />
+      </div>
+    </div>
+    <div class="loader-text">
+      <div class="loader-title">Inventaris Lab TKJ</div>
+      <div class="loader-subtitle">Menghubungkan sistem Lab TKJ...</div>
+      <div class="loader-bar">
+        <div class="loader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top SaaS Header Bar (3-Zone Balanced Layout) -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <!-- Zone 1: Brand -->
+        <div class="topbar-brand">
+          <div class="workspace-logo-wrap">
+            <img src="images/logo-fayadh.png" alt="Logo Lab TKJ Fayyadh" class="workspace-logo" />
+          </div>
+          <div class="workspace-info">
+            <span class="workspace-name">Lab TKJ</span>
+            <span class="workspace-sub">Pengelola: Fayyadh</span>
+          </div>
+        </div>
+
+        <!-- Zone 2: Centered Category Navigation -->
+        <nav class="header-nav" id="headerNav" aria-label="Menu Kategori">
+          <button type="button" class="nav-item active" data-nav-filter="all" data-nav-type="kategori">Semua</button>
+          <button type="button" class="nav-item" data-nav-filter="Router" data-nav-type="kategori">Router</button>
+          <button type="button" class="nav-item" data-nav-filter="Switch" data-nav-type="kategori">Switch</button>
+          <button type="button" class="nav-item" data-nav-filter="Access Point" data-nav-type="kategori">Access
+            Point</button>
+          <button type="button" class="nav-item" data-nav-filter="Server" data-nav-type="kategori">Server</button>
+          <button type="button" class="nav-item" data-nav-filter="Perkakas TKJ"
+            data-nav-type="kategori">Perkakas</button>
+        </nav>
+
+        <!-- Zone 3: Primary Header Actions -->
+        <div class="topbar-right">
+          <button type="button" class="btn btn-header-secondary" id="btnOpenExtract">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="8" y1="13" x2="16" y2="13"></line>
+              <line x1="8" y1="17" x2="16" y2="17"></line>
+            </svg>
+            <span>Extract Data</span>
+          </button>
+
+          <button type="button" class="btn btn-primary" id="btnOpenAdd">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Tambah Perangkat</span>
+          </button>
+
+          <button type="button" class="btn-menu-toggle" id="btnToggleMobileNav" aria-label="Buka menu kategori"
+            aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu inside Header -->
+      <div class="mobile-nav hidden" id="mobileNav" aria-label="Menu Kategori Mobile">
+        <button type="button" class="nav-item active" data-nav-filter="all" data-nav-type="kategori">Semua
+          Perangkat</button>
+        <button type="button" class="nav-item" data-nav-filter="Router" data-nav-type="kategori">Router</button>
+        <button type="button" class="nav-item" data-nav-filter="Switch" data-nav-type="kategori">Switch</button>
+        <button type="button" class="nav-item" data-nav-filter="Access Point" data-nav-type="kategori">Access
+          Point</button>
+        <button type="button" class="nav-item" data-nav-filter="Server" data-nav-type="kategori">Server</button>
+        <button type="button" class="nav-item" data-nav-filter="Perkakas TKJ" data-nav-type="kategori">Perkakas
+          TKJ</button>
+      </div>
+    </header>
+
+    <!-- Full-Width Content Canvas -->
+    <main class="content-canvas">
+      <!-- Clean Hero / Page Header Banner -->
+      <section class="hero-banner">
+        <div class="hero-text">
+          <div class="breadcrumb">
+            <span class="breadcrumb-muted">Workspace</span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-muted">Lab TKJ</span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-active">Inventaris Perangkat</span>
+          </div>
+          <h1 class="page-title">Inventaris Perangkat Lab TKJ</h1>
+          <p class="page-subtitle">Manajemen data perangkat jaringan, lokasi rak/meja, serta pemantauan status kondisi
+            alat laboratorium.</p>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-outline" id="btnHeroExtract" title="Extract & Export Tabel Rapi">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="3" y1="9" x2="21" y2="9"></line>
+              <line x1="9" y1="21" x2="9" y2="9"></line>
+            </svg>
+            <span>Tabel &amp; Export</span>
+          </button>
+
+          <label class="btn btn-outline" for="inputImportJson" title="Impor cadangan dari file .json">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span>Import JSON</span>
+            <input type="file" id="inputImportJson" accept=".json,application/json" hidden />
+          </label>
+
+          <button type="button" class="btn btn-reset" id="btnResetData" title="Pulihkan kembali ke 15 perangkat awal">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            <span>Reset Data</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Dashboard Statistik: Kartu Angka Minimalis + Ikon -->
+      <section class="stats-grid" aria-label="Statistik Inventaris">
+        <article class="stat-card stat-card-active" data-stat-kondisi="all" role="button" tabindex="0" aria-pressed="true" title="Tampilkan semua kondisi">
+          <div class="stat-info">
+            <span class="stat-label">Total Perangkat</span>
+            <strong class="stat-value" id="statTotal">0</strong>
+          </div>
+          <div class="stat-icon stat-icon-navy" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+              </path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+          </div>
+        </article>
+
+        <article class="stat-card" data-stat-kondisi="Baik" role="button" tabindex="0" aria-pressed="false" title="Filter perangkat Kondisi Baik">
+          <div class="stat-info">
+            <span class="stat-label">Kondisi Baik</span>
+            <strong class="stat-value text-success" id="statBaik">0</strong>
+          </div>
+          <div class="stat-icon stat-icon-success" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+        </article>
+
+        <article class="stat-card" data-stat-kondisi="Maintenance" role="button" tabindex="0" aria-pressed="false" title="Filter perangkat Maintenance">
+          <div class="stat-info">
+            <span class="stat-label">Maintenance</span>
+            <strong class="stat-value text-warning" id="statMaintenance">0</strong>
+          </div>
+          <div class="stat-icon stat-icon-warning" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
+              </path>
+            </svg>
+          </div>
+        </article>
+
+        <article class="stat-card" data-stat-kondisi="Rusak" role="button" tabindex="0" aria-pressed="false" title="Filter perangkat Rusak">
+          <div class="stat-info">
+            <span class="stat-label">Rusak</span>
+            <strong class="stat-value text-danger" id="statRusak">0</strong>
+          </div>
+          <div class="stat-icon stat-icon-danger" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="15" y1="9" x2="9" y2="15"></line>
+              <line x1="9" y1="9" x2="15" y2="15"></line>
+            </svg>
+          </div>
+        </article>
+      </section>
+
+      <!-- Jira-style Filter Toolbar -->
+      <section class="toolbar" aria-label="Pencarian dan Filter">
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="searchInput" placeholder="Cari nama alat, merk, ID, atau nomor rak/meja..."
+            aria-label="Cari perangkat" />
+        </div>
+
+        <div class="filter-group">
+          <select id="filterKategori" aria-label="Filter kategori">
+            <option value="all">Semua Kategori</option>
+            <option value="Router">Router</option>
+            <option value="Switch">Switch</option>
+            <option value="Access Point">Access Point</option>
+            <option value="Server">Server</option>
+            <option value="Komputer / PC">Komputer / PC</option>
+            <option value="Kabel & Konektor">Kabel &amp; Konektor</option>
+            <option value="Perkakas TKJ">Perkakas TKJ</option>
+          </select>
+
+          <select id="filterKondisi" aria-label="Filter kondisi">
+            <option value="all">Semua Kondisi</option>
+            <option value="Baik">Baik</option>
+            <option value="Maintenance">Maintenance</option>
+            <option value="Rusak">Rusak</option>
+          </select>
+
+          <span class="result-pill" id="resultCount">0 perangkat</span>
+        </div>
+      </section>
+
+      <!-- Grid Card Daftar Perangkat -->
+      <section aria-label="Daftar Perangkat">
+        <div class="device-grid" id="deviceGrid"></div>
+
+        <div class="empty-state hidden" id="emptyState">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <h3 id="emptyTitle">Perangkat Tidak Ditemukan</h3>
+          <p id="emptyDesc">Tidak ada perangkat yang cocok dengan kata kunci atau filter aktif saat ini.</p>
+          <div class="empty-state-actions">
+            <button type="button" class="btn btn-primary" id="btnClearFilter">
+              Reset Pencarian &amp; Filter
+            </button>
+            <button type="button" class="btn btn-reset hidden" id="btnEmptyReset">
+              Reset Data
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>&copy; 2026 Inventaris Lab TKJ &bull; Fayyadh Abieza Mashadi 12 TKJ 2</span>
+      <span>Sumber data: <code>inventaris.json</code></span>
+    </footer>
+  </div>
+
+  <!-- Modal Extract Data & Preview Tabel Rapi -->
+  <div class="modal-backdrop hidden" id="extractModal" role="dialog" aria-modal="true"
+    aria-labelledby="extractModalTitle">
+    <div class="modal-card modal-card-xl">
+      <div class="modal-header">
+        <div>
+          <h2 id="extractModalTitle">Extract Data Inventaris (Tabel Laporan)</h2>
+          <p class="modal-subtitle">Pratinjau tabel rapi &mdash; siap diunduh ke Excel, PDF/Cetak, CSV, atau JSON</p>
+        </div>
+        <button type="button" class="btn-icon-close" id="btnCloseExtract" aria-label="Tutup modal extract">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body extract-modal-body">
+        <div class="extract-toolbar">
+          <div class="extract-scope">
+            <label for="extractScope">Data yang di-extract:</label>
+            <select id="extractScope">
+              <option value="all">Semua Perangkat</option>
+              <option value="filtered">Sesuai Filter Saat Ini</option>
+            </select>
+            <span class="result-pill" id="extractCountLabel">0 baris</span>
+          </div>
+
+          <div class="extract-buttons">
+            <button type="button" class="btn btn-excel" id="btnExportExcel">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="17"></line>
+                <line x1="16" y1="13" x2="8" y2="17"></line>
+              </svg>
+              <span>Export Tabel Excel (.xls)</span>
+            </button>
+
+            <button type="button" class="btn btn-primary" id="btnPrintTable">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              <span>Cetak / Simpan PDF</span>
+            </button>
+
+            <button type="button" class="btn btn-outline" id="btnExportCsv">
+              <span>CSV (.csv)</span>
+            </button>
+
+            <button type="button" class="btn btn-outline" id="btnExportJson">
+              <span>Backup (.json)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="table-preview-wrapper">
+          <table class="report-table" id="extractPreviewTable">
+            <thead>
+              <tr>
+                <th class="col-no">No</th>
+                <th class="col-id">Kode ID</th>
+                <th>Nama Alat</th>
+                <th>Kategori</th>
+                <th>Merk / Brand</th>
+                <th>Nomor Rak / Meja</th>
+                <th class="col-status">Kondisi</th>
+              </tr>
+            </thead>
+            <tbody id="extractTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Popup Tambah / Edit Perangkat -->
+  <div class="modal-backdrop hidden" id="deviceModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle">Tambah Perangkat Baru</h2>
+          <p class="modal-subtitle">Lengkapi detail perangkat laboratorium TKJ</p>
+        </div>
+        <button type="button" class="btn-icon-close" id="btnCloseModal" aria-label="Tutup modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="deviceForm" class="modal-body" novalidate>
+        <input type="hidden" id="deviceId" />
+
+        <div class="form-group">
+          <label for="fieldNama">Nama Alat <span class="required">*</span></label>
+          <input type="text" id="fieldNama" placeholder="Contoh: Catalyst 2960-X 24 Port Switch" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fieldKategori">Kategori <span class="required">*</span></label>
+            <select id="fieldKategori" required>
+              <option value="">Pilih Kategori</option>
+              <option value="Router">Router</option>
+              <option value="Switch">Switch</option>
+              <option value="Access Point">Access Point</option>
+              <option value="Server">Server</option>
+              <option value="Komputer / PC">Komputer / PC</option>
+              <option value="Kabel & Konektor">Kabel &amp; Konektor</option>
+              <option value="Perkakas TKJ">Perkakas TKJ</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="fieldMerk">Merk / Brand <span class="required">*</span></label>
+            <input type="text" id="fieldMerk" placeholder="Contoh: Cisco, MikroTik, Ubiquiti" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fieldRak">Nomor Rak / Meja <span class="required">*</span></label>
+            <input type="text" id="fieldRak" placeholder="Contoh: Rak A-01 / Meja 03" required />
+          </div>
+
+          <div class="form-group">
+            <label for="fieldKondisi">Kondisi <span class="required">*</span></label>
+            <select id="fieldKondisi" required>
+              <option value="Baik">Baik</option>
+              <option value="Maintenance">Maintenance</option>
+              <option value="Rusak">Rusak</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="btnCancelModal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveDevice">Simpan Perangkat</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus -->
+  <div class="modal-backdrop hidden" id="deleteModal" role="dialog" aria-modal="true"
+    aria-labelledby="deleteModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="deleteModalTitle">Hapus Perangkat?</h2>
+        <button type="button" class="btn-icon-close" id="btnCloseDelete" aria-label="Tutup konfirmasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="delete-message">
+          Anda yakin ingin menghapus <strong id="deleteDeviceName">perangkat ini</strong> dari daftar inventaris?
+        </p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="btnCancelDelete">Batal</button>
+          <button type="button" class="btn btn-danger" id="btnConfirmDelete">Ya, Hapus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Reset Data Awal (15 Perangkat) -->
+  <div class="modal-backdrop hidden" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="resetModalTitle">Reset Data Inventaris?</h2>
+        <button type="button" class="btn-icon-close" id="btnCloseReset" aria-label="Tutup konfirmasi reset">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="delete-message">
+          Semua penambahan, pengeditan, atau penghapusan perangkat akan direset kembali ke <strong>15 data awal</strong>
+          dari <code>inventaris.json</code>.
+        </p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="btnCancelReset">Batal</button>
+          <button type="button" class="btn btn-warning" id="btnConfirmReset">Ya, Reset Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="inventaris.js?v=11"></script>
+</body>
+
+</html>
